@@ -32,6 +32,15 @@ const Nutrition = () => {
         setGuides((currentGuides) => [newGuide, ...currentGuides]);
     };
 
+    const updateGuideInList = (updatedGuide) => {
+        setGuides((currentGuides) =>
+            currentGuides.map((guide) =>
+                guide._id === updatedGuide._id ? updatedGuide : guide
+            )
+        );
+        setSelectedGuide(updatedGuide);
+    };
+
     return (
         <main className="nutrition-page">
             <Hero
@@ -157,15 +166,15 @@ const Nutrition = () => {
                 </div>
             </section>
 
-            <GuideModal
-                guide={selectedGuide}
-                imageUrl={
-                    selectedGuide
-                        ? `${serverUrl}/${selectedGuide.main_image}`
-                        : ""
-                }
-                onClose={() => setSelectedGuide(null)}
-            />
+            {selectedGuide && (
+                <GuideModal
+                    key={selectedGuide._id}
+                    guide={selectedGuide}
+                    imageUrl={`${serverUrl}/${selectedGuide.main_image}`}
+                    onClose={() => setSelectedGuide(null)}
+                    onGuideUpdated={updateGuideInList}
+                />
+            )}
         </main>
     );
 };

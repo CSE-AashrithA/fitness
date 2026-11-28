@@ -1,35 +1,16 @@
 import "./GuideForm.css";
 import { useState } from "react";
+import validateGuide from "./validateGuide";
 
 const GuideForm = ({ onGuideAdded }) => {
     const [message, setMessage] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const validateForm = (formData) => {
-        if (formData.get("title").trim().length < 3) {
-            return "Title must have at least 3 characters.";
-        }
-
-        if (!formData.get("category")) {
-            return "Please choose a category.";
-        }
-
-        if (formData.get("description").trim().length < 10) {
-            return "Description must have at least 10 characters.";
-        }
-
-        if (formData.get("best_time").trim().length < 2) {
-            return "Best time must have at least 2 characters.";
-        }
-
-        return "";
-    };
-
     const handleSubmit = async (event) => {
         event.preventDefault();
 
         const formData = new FormData(event.target);
-        const validationMessage = validateForm(formData);
+        const validationMessage = validateGuide(formData);
 
         if (validationMessage) {
             setMessage(validationMessage);

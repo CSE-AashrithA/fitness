@@ -1,0 +1,31 @@
+.edit-guide-form {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.edit-guide-form h2 {
+    color: var(--navy);
+    margin: 0 0 22px;
+}
+
+.edit-guide-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.edit-guide-form .edit-cancel-button {
+    background-color: var(--white);
+    border: 2px solid var(--navy);
+    color: var(--navy);
+}
+
+.edit-guide-form .edit-cancel-button:hover:not(:disabled) {
+    background-color: #eef2f6;
+}
+
+@media (max-width: 700px) {
+    .edit-guide-buttons {
+        flex-direction: column;
+    }
+}
