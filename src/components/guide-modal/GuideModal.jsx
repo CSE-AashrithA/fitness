@@ -2,9 +2,11 @@ import "./GuideModal.css";
 import { useState } from "react";
 import EditGuideForm from "../edit-guide-form/EditGuideForm";
 
-const GuideModal = ({ guide, imageUrl, onClose, onGuideUpdated }) => {
+const GuideModal = ({ guide, imageUrl, onClose, onGuideUpdated, onGuideDeleted }) => {
     const [isEditing, setIsEditing] = useState(false);
+    const [isDeleting, setIsDeleting] = useState(false);
     const [statusMessage, setStatusMessage] = useState("");
+    const [deleteMessage, setDeleteMessage] = useState("");
 
     if (!guide) {
         return null;
@@ -19,6 +21,35 @@ const GuideModal = ({ guide, imageUrl, onClose, onGuideUpdated }) => {
         onGuideUpdated(updatedGuide);
         setIsEditing(false);
         setStatusMessage("Guide updated successfully!");
+    };
+
+    const startDeleting = () => {
+        setStatusMessage("");
+        setDeleteMessage("");
+        setIsDeleting(true);
+    };
+
+    const deleteGuide = async () => {
+        setDeleteMessage("Deleting guide...");
+
+        try {
+            const response = await fetch(
+                `https://fitguide-server-1.onrender.com/api/fitness/${guide._id}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            if (response.status !== 200) {
+                const errorMessage = await response.text();
+                setDeleteMessage(errorMessage || "Unable to delete this guide.");
+                return;
+            }
+
+            onGuideDeleted(guide);
+        } catch {
+            setDeleteMessage("Unable to connect to the server. Please try again.");
+        }
     };
 
     return (
@@ -47,6 +78,36 @@ const GuideModal = ({ guide, imageUrl, onClose, onGuideUpdated }) => {
                         onSave={saveGuide}
                         onCancel={() => setIsEditing(false)}
                     />
+                ) : isDeleting ? (
+                    <div className="guide-modal-content guide-delete-confirm">
+                        <h2>Delete this guide?</h2>
+                        <p>
+                            Are you sure you want to delete <strong>{guide.title}</strong>?
+                            This cannot be undone.
+                        </p>
+
+                        <div className="guide-modal-actions">
+                            <button
+                                className="guide-delete-button"
+                                type="button"
+                                onClick={deleteGuide}
+                            >
+                                Yes, Delete
+                            </button>
+
+                            <button
+                                className="guide-keep-button"
+                                type="button"
+                                onClick={() => setIsDeleting(false)}
+                            >
+                                Keep Guide
+                            </button>
+                        </div>
+
+                        {deleteMessage && (
+                            <p className="guide-delete-message">{deleteMessage}</p>
+                        )}
+                    </div>
                 ) : (
                     <div className="guide-modal-content">
                         <p className="guide-modal-category">{guide.category}</p>
@@ -65,6 +126,14 @@ const GuideModal = ({ guide, imageUrl, onClose, onGuideUpdated }) => {
                                 onClick={startEditing}
                             >
                                 Edit Guide
+                            </button>
+
+                            <button
+                                className="guide-delete-button"
+                                type="button"
+                                onClick={startDeleting}
+                            >
+                                Delete Guide
                             </button>
                         </div>
 

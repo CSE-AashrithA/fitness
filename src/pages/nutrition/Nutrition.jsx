@@ -15,6 +15,7 @@ const Nutrition = () => {
     const [guides, setGuides] = useState([]);
     const [loading, setLoading] = useState(true);
     const [selectedGuide, setSelectedGuide] = useState(null);
+    const [listMessage, setListMessage] = useState("");
 
     useEffect(() => {
         fetch(`${serverUrl}/api/fitness`)
@@ -39,6 +40,18 @@ const Nutrition = () => {
             )
         );
         setSelectedGuide(updatedGuide);
+    };
+
+    const removeGuideFromList = (deletedGuide) => {
+        setGuides((currentGuides) =>
+            currentGuides.filter((guide) => guide._id !== deletedGuide._id)
+        );
+        setSelectedGuide(null);
+        setListMessage(`"${deletedGuide.title}" was deleted successfully.`);
+
+        setTimeout(() => {
+            setListMessage("");
+        }, 4000);
     };
 
     return (
@@ -124,6 +137,8 @@ const Nutrition = () => {
                     <h2>Nutrition guides for athletes.</h2>
                 </div>
 
+                {listMessage && <p className="guide-list-message">{listMessage}</p>}
+
                 {loading ? (
                     <p className="guide-message">Loading nutrition guides...</p>
                 ) : (
@@ -173,6 +188,7 @@ const Nutrition = () => {
                     imageUrl={`${serverUrl}/${selectedGuide.main_image}`}
                     onClose={() => setSelectedGuide(null)}
                     onGuideUpdated={updateGuideInList}
+                    onGuideDeleted={removeGuideFromList}
                 />
             )}
         </main>
