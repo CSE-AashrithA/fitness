@@ -54,6 +54,7 @@
 .routine-content,
 .routine-section img {
     flex: 1;
+    min-width: 0;
 }
 
 .routine-content h3 {

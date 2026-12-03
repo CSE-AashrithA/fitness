@@ -3,6 +3,7 @@
     --gold: #f5c744;
     --white: #ffffff;
     --dark-text: #242424;
+    --gray-text: #666666;
 }
 
 * {
@@ -10,6 +11,7 @@
 }
 
 body {
+    background-color: var(--white);
     color: var(--dark-text);
     font-family: Arial, Helvetica, sans-serif;
     margin: 0;
@@ -17,18 +19,18 @@ body {
 
 a {
     text-decoration: none;
+}
 
-    #content {
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-    }
-    
-    .page {
-        flex: 1;
-    }
-    
-    img {
-        max-width: 100%;
-    }
+#content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.page {
+    flex: 1;
+}
+
+img {
+    max-width: 100%;
 }
