@@ -33,13 +33,25 @@ const Nutrition = () => {
         setGuides((currentGuides) => [newGuide, ...currentGuides]);
     };
 
+    // the time is added to the image link so the browser
+    // loads the new picture instead of an old saved copy
+    const getImageUrl = (guide) => {
+        if (guide.updatedAt) {
+            return `${serverUrl}/${guide.main_image}?v=${guide.updatedAt}`;
+        }
+
+        return `${serverUrl}/${guide.main_image}`;
+    };
+
     const updateGuideInList = (updatedGuide) => {
+        const guideWithTime = { ...updatedGuide, updatedAt: Date.now() };
+
         setGuides((currentGuides) =>
             currentGuides.map((guide) =>
-                guide._id === updatedGuide._id ? updatedGuide : guide
+                guide._id === guideWithTime._id ? guideWithTime : guide
             )
         );
-        setSelectedGuide(updatedGuide);
+        setSelectedGuide(guideWithTime);
     };
 
     const removeGuideFromList = (deletedGuide) => {
@@ -146,7 +158,7 @@ const Nutrition = () => {
                         {guides.map((guide) => (
                             <InfoCard
                                 key={guide._id}
-                                image={`${serverUrl}/${guide.main_image}`}
+                                image={getImageUrl(guide)}
                                 imageAlt={guide.title}
                                 title={guide.title}
                                 text={guide.description}
@@ -185,7 +197,7 @@ const Nutrition = () => {
                 <GuideModal
                     key={selectedGuide._id}
                     guide={selectedGuide}
-                    imageUrl={`${serverUrl}/${selectedGuide.main_image}`}
+                    imageUrl={getImageUrl(selectedGuide)}
                     onClose={() => setSelectedGuide(null)}
                     onGuideUpdated={updateGuideInList}
                     onGuideDeleted={removeGuideFromList}

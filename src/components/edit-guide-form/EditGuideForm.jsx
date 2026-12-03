@@ -3,9 +3,19 @@ import "./EditGuideForm.css";
 import { useState } from "react";
 import validateGuide from "../guide-form/validateGuide";
 
-const EditGuideForm = ({ guide, onSave, onCancel }) => {
+const EditGuideForm = ({ guide, onSave, onCancel, onImageChange }) => {
     const [message, setMessage] = useState("");
     const [isSaving, setIsSaving] = useState(false);
+
+    const showImagePreview = (event) => {
+        const file = event.target.files[0];
+
+        if (file) {
+            onImageChange(URL.createObjectURL(file));
+        } else {
+            onImageChange("");
+        }
+    };
 
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -95,6 +105,7 @@ const EditGuideForm = ({ guide, onSave, onCancel }) => {
                 name="image"
                 type="file"
                 accept="image/*"
+                onChange={showImagePreview}
             />
 
             <div className="edit-guide-buttons">

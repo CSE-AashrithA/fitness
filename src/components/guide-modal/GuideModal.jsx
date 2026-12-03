@@ -4,6 +4,7 @@ import EditGuideForm from "../edit-guide-form/EditGuideForm";
 
 const GuideModal = ({ guide, imageUrl, onClose, onGuideUpdated, onGuideDeleted }) => {
     const [isEditing, setIsEditing] = useState(false);
+    const [previewImage, setPreviewImage] = useState("");
     const [isDeleting, setIsDeleting] = useState(false);
     const [statusMessage, setStatusMessage] = useState("");
     const [deleteMessage, setDeleteMessage] = useState("");
@@ -19,8 +20,14 @@ const GuideModal = ({ guide, imageUrl, onClose, onGuideUpdated, onGuideDeleted }
 
     const saveGuide = (updatedGuide) => {
         onGuideUpdated(updatedGuide);
+        setPreviewImage("");
         setIsEditing(false);
         setStatusMessage("Guide updated successfully!");
+    };
+
+    const cancelEditing = () => {
+        setPreviewImage("");
+        setIsEditing(false);
     };
 
     const startDeleting = () => {
@@ -70,13 +77,14 @@ const GuideModal = ({ guide, imageUrl, onClose, onGuideUpdated, onGuideDeleted }
                     ×
                 </button>
 
-                <img src={imageUrl} alt={guide.title} />
+                <img src={previewImage || imageUrl} alt={guide.title} />
 
                 {isEditing ? (
                     <EditGuideForm
                         guide={guide}
                         onSave={saveGuide}
-                        onCancel={() => setIsEditing(false)}
+                        onCancel={cancelEditing}
+                        onImageChange={setPreviewImage}
                     />
                 ) : isDeleting ? (
                     <div className="guide-modal-content guide-delete-confirm">
