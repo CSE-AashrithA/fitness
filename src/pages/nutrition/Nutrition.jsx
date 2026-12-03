@@ -14,6 +14,7 @@ const serverUrl = "https://fitguide-server-1.onrender.com";
 const Nutrition = () => {
     const [guides, setGuides] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState(false);
     const [selectedGuide, setSelectedGuide] = useState(null);
     const [listMessage, setListMessage] = useState("");
 
@@ -25,6 +26,7 @@ const Nutrition = () => {
                 setLoading(false);
             })
             .catch(() => {
+                setLoadError(true);
                 setLoading(false);
             });
     }, []);
@@ -153,6 +155,11 @@ const Nutrition = () => {
 
                 {loading ? (
                     <p className="guide-message">Loading nutrition guides...</p>
+                ) : loadError ? (
+                    <p className="guide-error-message">
+                        Sorry, the nutrition guides could not be loaded right now.
+                        Please refresh the page or try again later.
+                    </p>
                 ) : (
                     <div className="guide-card-columns">
                         {guides.map((guide) => (

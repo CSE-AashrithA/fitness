@@ -62,6 +62,15 @@
     padding: 12px 16px;
 }
 
+.guide-error-message {
+    background-color: #fbeaea;
+    border-radius: 5px;
+    color: #c0392b;
+    font-weight: bold;
+    margin: 30px 0 0;
+    padding: 12px 16px;
+}
+
 .guide-message {
     color: var(--gray-text);
     margin-top: 30px;
